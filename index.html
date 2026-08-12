@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XI.9 IPS | The Elegant Class</title>
+<meta name="description" content="Website resmi kelas XI.9 Jurusan IPS">
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,900;1,500&family=Montserrat:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  /* ===================== ROOT & RESET ===================== */
+  :root{
+    --bg-0:#08080a;
+    --bg-1:#0e0e11;
+    --bg-2:#141417;
+    --bg-3:#1b1b1f;
+    --gold:#d4af37;
+    --gold-light:#f4e2a1;
+    --gold-dim:#8a7128;
+    --silver:#c9ccd1;
+    --silver-dim:#7d818a;
+    --text-main:#eae7df;
+    --text-muted:#a3a3ab;
+    --border-soft:rgba(212,175,55,0.18);
+    --shadow-gold: 0 0 25px rgba(212,175,55,0.25);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--bg-0);
+    color:var(--text-main);
+    font-family:'Montserrat',sans-serif;
+    overflow-x:hidden;
+    line-height:1.6;
+  }
+
+  h1,h2,h3,h4,.font-display{
+    font-family:'Playfair Display',serif;
+  }
+
+  a{text-decoration:none;color:inherit;}
+  ul{list-style:none;}
+  img{max-width:100%;display:block;}
+
+  ::selection{
+    background:var(--gold);
+    color:#000;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar{width:9px;}
+  ::-webkit-scrollbar-track{background:var(--bg-0);}
+  ::-webkit-scrollbar-thumb{
+    background:linear-gradient(180deg,var(--gold),var(--gold-dim));
+    border-radius:10px;
+  }
+
+  .container{
+    width:100%;
+    max-width:1200px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  .gold-text{
+    background:linear-gradient(120deg,#a67c1c,var(--gold-light) 40%,var(--gold) 60%,#a67c1c);
+    background-size:200% auto;
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    animation:shine 6s linear infinite;
+  }
+
+  @keyframes shine{
+    to{background-position:200% center;}
+  }
+
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+    font-size:0.75rem;
+    letter-spacing:0.35em;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:600;
+    margin-bottom:18px;
+  }
+  .eyebrow::before,.eyebrow::after{
+    content:'';
+    width:32px;
+    height:1px;
+    background:linear-gradient(90deg,transparent,var(--gold));
+  }
+  .eyebrow::after{background:linear-gradient(90deg,var(--gold),transparent);}
+
+  /* ===================== PRELOADER ===================== */
+  #preloader{
+    position:fixed;
+    inset:0;
+    background:var(--bg-0);
+    z-index:9999;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:18px;
+    transition:opacity 0.8s ease, visibility 0.8s ease;
+  }
+  #preloader.hide{opacity:0;visibility:hidden;}
+  .preloader-ring{
+    width:64px;height:64px;
+    border-radius:50%;
+    border:1.5px solid rgba(212,175,55,0.15);
+    border-top:1.5px solid var(--gold);
+    animation:spin 1s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .preloader-text{
+    font-family:'Playfair Display',serif;
+    letter-spacing:0.4em;
+    font-size:0.8rem;
+    color:var(--gold);
+    text-transform:uppercase;
+  }
+
+  /* ===================== BACKGROUND FX ===================== */
+  .noise-overlay{
+    position:fixed;inset:0;
+    pointer-events:none;
+    z-index:2;
+    opacity:0.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ===================== NAVBAR ===================== */
+  header{
+    position:fixed;
+    top:0;left:0;right:0;
+    z-index:1000;
+    padding:22px 0;
+    transition:all 0.45s ease;
+    border-bottom:1px solid transparent;
+  }
+  header.scrolled{
+    padding:14px 0;
+    background:rgba(8,8,10,0.85);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border-soft);
+  }
+  nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .logo{
+    font-family:'Playfair Display',serif;
+    font-size:1.4rem;
+    font-weight:700;
+    letter-spacing:0.08em;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .logo span{color:var(--gold);}
+  .logo-badge{
+    width:38px;height:38px;
+    border:1px solid var(--gold);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:0.75rem;
+    color:var(--gold);
+    font-weight:700;
+    transform:rotate(0deg);
+    transition:transform .6s ease;
+  }
+  .logo:hover .logo-badge{transform:rotate(180deg);}
+
+  .nav-links{
+    display:flex;
+    gap:38px;
+  }
+  .nav-links a{
+    font-size:0.82rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    font-weight:500;
+    color:var(--text-muted);
+    position:relative;
+    padding-bottom:4px;
+    transition:color .3s ease;
+  }
+  .nav-links a::after{
+    content:'';
+    position:absolute;
+    left:0;bottom:0;
+    width:0%;
+    height:1px;
+    background:var(--gold);
+    transition:width .35s ease;
+  }
+  .nav-links a:hover{color:var(--gold-light);}
+  .nav-links a:hover::after{width:100%;}
+
+  .burger{
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    cursor:pointer;
+    z-index:1100;
+  }
+  .burger span{
+    width:26px;height:1.5px;
+    background:var(--gold);
+    transition:all .35s ease;
+  }
+  .burger.active span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+  .burger.active span:nth-child(2){opacity:0;}
+  .burger.active span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+
+  .mobile-menu{
+    position:fixed;
+    top:0;right:0;
+    height:100vh;
+    width:min(78vw,340px);
+    background:linear-gradient(160deg,var(--bg-1),var(--bg-0));
+    border-left:1px solid var(--border-soft);
+    z-index:1050;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:34px;
+    padding:0 46px;
+    transform:translateX(100%);
+    transition:transform .55s cubic-bezier(.77,0,.18,1);
+  }
+  .mobile-menu.active{transform:translateX(0);}
+  .mobile-menu a{
+    font-family:'Playfair Display',serif;
+    font-size:1.5rem;
+    color:var(--text-main);
+    opacity:0;
+    transform:translateY(15px);
+    transition:all .5s ease;
+  }
+  .mobile-menu.active a{opacity:1;transform:translateY(0);}
+  .mobile-menu.active a:nth-child(1){transition-delay:.15s;}
+  .mobile-menu.active a:nth-child(2){transition-delay:.25s;}
+  .mobile-menu.active a:nth-child(3){transition-delay:.35s;}
+  .mobile-menu.active a:nth-child(4){transition-delay:.45s;}
+  .mobile-menu.active a:nth-child(5){transition-delay:.55s;}
+
+  .overlay-bg{
+    position:fixed;inset:0;
+    background:rgba(0,0,0,0.6);
+    z-index:1040;
+    opacity:0;
+    visibility:hidden;
+    transition:all .4s ease;
+  }
+  .overlay-bg.active{opacity:1;visibility:visible;}
+
+  /* ===================== HERO ===================== */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    overflow:hidden;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(212,175,55,0.09), transparent 40%),
+      radial-gradient(circle at 80% 75%, rgba(201,204,209,0.07), transparent 45%),
+      var(--bg-0);
+  }
+  .hero-grid-lines{
+    position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(212,175,55,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(212,175,55,0.05) 1px, transparent 1px);
+    background-size:52px 52px;
+    mask-image:radial-gradient(ellipse at center, black 10%, transparent 70%);
+    animation:driftGrid 30s linear infinite;
+  }
+  @keyframes driftGrid{
+    from{background-position:0 0;}
+    to{background-position:200px 200px;}
+  }
+
+  .hero-particles{position:absolute;inset:0;z-index:1;pointer-events:none;}
+  .particle{
+    position:absolute;
+    border-radius:50%;
+    background:var(--gold);
+    opacity:0.5;
+    filter:blur(0.5px);
+    animation:floatUp linear infinite;
+  }
+  @keyframes floatUp{
+    0%{transform:translateY(0) translateX(0);opacity:0;}
+    10%{opacity:0.6;}
+    90%{opacity:0.4;}
+    100%{transform:translateY(-110vh) translateX(20px);opacity:0;}
+  }
+
+  .hero-content{position:relative;z-index:5;padding:0 20px;}
+
+  .hero-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:9px 22px;
+    border:1px solid var(--gold-dim);
+    border-radius:30px;
+    font-size:0.68rem;
+    letter-spacing:0.25em;
+    text-transform:uppercase;
+    color:var(--gold-light);
+    margin-bottom:26px;
+    background:rgba(212,175,55,0.06);
+    opacity:0;
+    animation:fadeUp 1s ease forwards 0s;
+  }
+  .hero-badge .dot{
+    width:6px;height:6px;
+    border-radius:50%;
+    background:var(--gold);
+    animation:pulseDot 1.6s ease infinite;
+  }
+  @keyframes pulseDot{
+    0%,100%{opacity:1;transform:scale(1);}
+    50%{opacity:0.4;transform:scale(1.4);}
+  }
+
+  .hero-tagline{
+    font-size:0.85rem;
+    letter-spacing:0.5em;
+    text-transform:uppercase;
+    color:var(--silver);
+    margin-bottom:24px;
+    opacity:0;
+    animation:fadeUp 1s ease forwards 0.2s;
+  }
+
+  .hero-title{
+    font-size:clamp(3.5rem,13vw,9rem);
+    font-weight:900;
+    letter-spacing:0.02em;
+    line-height:1;
+    display:flex;
+    justify-content:center;
+    gap:0.02em;
+    flex-wrap:wrap;
+  }
+  .hero-title .char{
+    display:inline-block;
+    opacity:0;
+    transform:translateY(60px) rotateX(45deg);
+    animation:charIn 1s cubic-bezier(.2,.8,.2,1) forwards;
+  }
+
+  @keyframes charIn{
+    to{opacity:1;transform:translateY(0) rotateX(0);}
+  }
+
+  @keyframes fadeUp{
+    from{opacity:0;transform:translateY(20px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+
+  .hero-sub{
+    margin-top:26px;
+    font-size:1.05rem;
+    color:var(--text-muted);
+    font-weight:300;
+    letter-spacing:0.05em;
+    max-width:560px;
+    margin-inline:auto;
+    opacity:0;
+    animation:fadeUp 1s ease forwards 1.6s;
+  }
+
+  .hero-divider{
+    width:1px;height:60px;
+    background:linear-gradient(180deg,var(--gold),transparent);
+    margin:34px auto;
+    opacity:0;
+    animation:fadeUp 1s ease forwards 1.9s;
+  }
+
+  .hero-cta{
+    display:inline-flex;
+    gap:18px;
+    margin-top:10px;
+    opacity:0;
+    animation:fadeUp 1s ease forwards 2.1s;
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+
+  .btn{
+    padding:14px 34px;
+    font-size:0.78rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    font-weight:600;
+    border-radius:2px;
+    cursor:pointer;
+    transition:all .4s ease;
+    display:inline-block;
+    border:1px solid var(--gold);
+  }
+  .btn-primary{
+    background:var(--gold);
+    color:#0a0a0a;
+  }
+  .btn-primary:hover{
+    background:transparent;
+    color:var(--gold-light);
+    box-shadow:var(--shadow-gold);
+    transform:translateY(-3px);
+  }
+  .btn-outline{
+    background:transparent;
+    color:var(--silver);
+    border-color:var(--silver-dim);
+  }
+  .btn-outline:hover{
+    border-color:var(--gold);
+    color:var(--gold-light);
+    transform:translateY(-3px);
+  }
+
+  .scroll-indicator{
+    position:absolute;
+    bottom:36px;left:50%;
+    transform:translateX(-50%);
+    display:flex;flex-direction:column;align-items:center;
+    gap:10px;
+    z-index:5;
+  }
+  .scroll-indicator span{
+    font-size:0.65rem;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    color:var(--text-muted);
+  }
+  .mouse{
+    width:24px;height:38px;
+    border:1px solid var(--gold-dim);
+    border-radius:14px;
+    position:relative;
+  }
+  .mouse::before{
+    content:'';
+    position:absolute;
+    top:6px;left:50%;
+    width:3px;height:8px;
+    background:var(--gold);
+    border-radius:2px;
+    transform:translateX(-50%);
+    animation:scrollDot 1.6s ease infinite;
+  }
+  @keyframes scrollDot{
+    0%{opacity:1;top:6px;}
+    70%{opacity:0;}
+    100%{opacity:0;top:20px;}
+  }
+
+  /* ===================== SECTION GENERIC ===================== */
+  section{
+    position:relative;
+    padding:130px 0;
+  }
+  .section-head{
+    text-align:center;
+    max-width:680px;
+    margin:0 auto 70px;
+  }
+  .section-title{
+    font-size:clamp(2.2rem,5vw,3.2rem);
+    font-weight:700;
+    margin-bottom:18px;
+  }
+  .section-desc{
+    color:var(--text-muted);
+    font-weight:300;
+    font-size:1rem;
+  }
+
+  .divider-orn{
+    display:flex;align-items:center;justify-content:center;gap:14px;
+    margin:0 auto 26px;
+  }
+  .divider-orn span{
+    width:6px;height:6px;
+    background:var(--gold);
+    transform:rotate(45deg);
+  }
+  .divider-orn .line{
+    width:60px;height:1px;
+    background:linear-gradient(90deg,transparent,var(--gold-dim),transparent);
+    transform:none;
+  }
+
+  /* Reveal Animation Utility */
+  .reveal{
+    opacity:0;
+    transform:translateY(50px);
+    transition:opacity 0.9s cubic-bezier(.2,.7,.2,1), transform 0.9s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal.active{opacity:1;transform:translateY(0);}
+  .reveal-left{transform:translateX(-60px);}
+  .reveal-left.active{transform:translateX(0);}
+  .reveal-right{transform:translateX(60px);}
+  .reveal-right.active{transform:translateX(0);}
+  .reveal-scale{transform:scale(0.85);}
+  .reveal-scale.active{transform:scale(1);}
+
+  /* ===================== ABOUT / PROFIL ===================== */
+  .about{
+    background:linear-gradient(180deg,var(--bg-0),var(--bg-1) 50%,var(--bg-0));
+  }
+  .about-grid{
+    display:grid;
+    grid-template-columns:0.9fr 1.1fr;
+    gap:70px;
+    align-items:center;
+  }
+  .about-frame{
+    position:relative;
+    border:1px solid var(--border-soft);
+    padding:14px;
+    border-radius:6px;
+  }
+  .about-frame img{
+    border-radius:4px;
+    filter:grayscale(30%) brightness(0.92);
+    transition:filter .6s ease, transform .6s ease;
+  }
+  .about-frame:hover img{
+    filter:grayscale(0%) brightness(1.02);
+    transform:scale(1.02);
+  }
+  .about-frame::before{
+    content:'';
+    position:absolute;
+    top:-10px;left:-10px;
+    width:60px;height:60px;
+    border-top:1px solid var(--gold);
+    border-left:1px solid var(--gold);
+  }
+  .about-frame::after{
+    content:'';
+    position:absolute;
+    bottom:-10px;right:-10px;
+    width:60px;height:60px;
+    border-bottom:1px solid var(--gold);
+    border-right:1px solid var(--gold);
+  }
+
+  .about-text p{
+    color:var(--text-muted);
+    margin-bottom:18px;
+    font-weight:300;
+  }
+  .about-text .quote{
+    font-family:'Playfair Display',serif;
+    font-style:italic;
+    font-size:1.3rem;
+    color:var(--gold-light);
+    border-left:2px solid var(--gold);
+    padding-left:22px;
+    margin:26px 0;
+  }
+
+  .stats-row{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    margin-top:40px;
+  }
+  .stat-box{
+    text-align:center;
+    padding:22px 10px;
+    border:1px solid var(--border-soft);
+    border-radius:6px;
+    background:rgba(255,255,255,0.015);
+    transition:transform .4s ease, border-color .4s ease;
+  }
+  .stat-box:hover{
+    transform:translateY(-8px);
+    border-color:var(--gold);
+  }
+  .stat-num{
+    font-family:'Playfair Display',serif;
+    font-size:2.1rem;
+    color:var(--gold);
+    font-weight:700;
+  }
+  .stat-label{
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--text-muted);
+    margin-top:6px;
+  }
+
+  /* ===================== ORGANISASI ===================== */
+  .org{
+    background:var(--bg-1);
+  }
+  .org-wali{
+    max-width:340px;
+    margin:0 auto 60px;
+    text-align:center;
+  }
+  .org-photo{
+    width:150px;height:150px;
+    border-radius:50%;
+    margin:0 auto 22px;
+    padding:5px;
+    border:1px solid var(--gold-dim);
+    position:relative;
+  }
+  .org-photo img{
+    border-radius:50%;
+    width:100%;height:100%;
+    object-fit:cover;
+  }
+  .org-photo::after{
+    content:'';
+    position:absolute;inset:-8px;
+    border-radius:50%;
+    border:1px dashed var(--gold);
+    opacity:0.4;
+    animation:spin 18s linear infinite;
+  }
+  .org-name{
+    font-family:'Playfair Display',serif;
+    font-size:1.4rem;
+    margin-bottom:4px;
+  }
+  .org-role{
+    color:var(--gold);
+    font-size:0.75rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+  }
+
+  .org-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:26px;
+  }
+  .org-card{
+    background:linear-gradient(160deg,var(--bg-2),var(--bg-1));
+    border:1px solid var(--border-soft);
+    border-radius:8px;
+    padding:34px 26px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+    transition:transform .5s ease, box-shadow .5s ease, border-color .5s ease;
+  }
+  .org-card::before{
+    content:'';
+    position:absolute;
+    top:0;left:0;right:0;height:2px;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+    transform:scaleX(0);
+    transition:transform .5s ease;
+  }
+  .org-card:hover{
+    transform:translateY(-10px);
+    border-color:var(--gold-dim);
+    box-shadow:0 20px 40px rgba(0,0,0,0.4);
+  }
+  .org-card:hover::before{transform:scaleX(1);}
+  .org-card .avatar{
+    width:74px;height:74px;
+    border-radius:50%;
+    margin:0 auto 18px;
+    border:1px solid var(--border-soft);
+    overflow:hidden;
+  }
+  .org-card .avatar img{width:100%;height:100%;object-fit:cover;}
+  .org-card h4{
+    font-size:1.05rem;
+    margin-bottom:6px;
+    font-weight:600;
+    font-family:'Montserrat',sans-serif;
+  }
+  .org-card .role-tag{
+    display:inline-block;
+    font-size:0.68rem;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    color:var(--gold);
+    border:1px solid var(--gold-dim);
+    padding:4px 12px;
+    border-radius:20px;
+    margin-bottom:14px;
+  }
+  .org-card p{
+    font-size:0.85rem;
+    color:var(--text-muted);
+    font-weight:300;
+  }
+
+  /* ===================== GALLERY ===================== */
+  .gallery{
+    background:linear-gradient(180deg,var(--bg-1),var(--bg-0));
+  }
+
+  .gallery-carousel-wrap{
+    position:relative;
+    padding:0 10px;
+  }
+
+  .gallery-hint{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    margin-bottom:34px;
+    color:var(--text-muted);
+    font-size:0.78rem;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+  }
+  .gallery-hint svg{
+    width:20px;height:20px;
+    animation:swipeHint 1.8s ease-in-out infinite;
+  }
+  @keyframes swipeHint{
+    0%,100%{transform:translateX(0);opacity:0.6;}
+    50%{transform:translateX(8px);opacity:1;}
+  }
+
+  .gallery-track{
+    display:flex;
+    gap:22px;
+    overflow-x:auto;
+    scroll-snap-type:x proximity;
+    padding:10px 4px 26px;
+    cursor:grab;
+    scrollbar-width:none;
+    -ms-overflow-style:none;
+    user-select:none;
+  }
+  .gallery-track::-webkit-scrollbar{display:none;}
+  .gallery-track.dragging{
+    cursor:grabbing;
+    scroll-snap-type:none;
+  }
+
+  .gallery-nav{
+    position:absolute;
+    top:38%;
+    transform:translateY(-50%);
+    width:52px;height:52px;
+    border-radius:50%;
+    background:rgba(20,20,23,0.85);
+    border:1px solid var(--gold-dim);
+    color:var(--gold);
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.2rem;
+    cursor:pointer;
+    z-index:20;
+    transition:all .35s ease;
+    backdrop-filter:blur(6px);
+  }
+  .gallery-nav:hover{
+    background:var(--gold);
+    color:#000;
+    box-shadow:var(--shadow-gold);
+  }
+  .gallery-nav.prev{left:-6px;}
+  .gallery-nav.next{right:-6px;}
+
+  .gallery-progress{
+    width:100%;
+    max-width:400px;
+    height:2px;
+    background:rgba(255,255,255,0.08);
+    margin:0 auto;
+    border-radius:2px;
+    overflow:hidden;
+  }
+  .gallery-progress-bar{
+    height:100%;
+    width:10%;
+    background:linear-gradient(90deg,var(--gold-dim),var(--gold));
+    border-radius:2px;
+    transition:width .25s ease, transform .25s ease;
+  }
+  .gallery-counter{
+    text-align:center;
+    margin-top:16px;
+    font-family:'Playfair Display',serif;
+    font-size:0.85rem;
+    color:var(--text-muted);
+    letter-spacing:0.1em;
+  }
+  .gallery-counter span{color:var(--gold);}
+
+  .gallery-item{
+    position:relative;
+    overflow:hidden;
+    border-radius:8px;
+    flex:0 0 auto;
+    width:220px;
+    aspect-ratio:3/4;
+    cursor:pointer;
+    border:1px solid var(--border-soft);
+    scroll-snap-align:start;
+    transition:transform .4s ease, border-color .4s ease;
+  }
+  .gallery-item:hover{
+    border-color:var(--gold-dim);
+  }
+  .gallery-item img{
+    width:100%;height:100%;
+    object-fit:cover;
+    transition:transform 0.9s cubic-bezier(.2,.7,.2,1), filter 0.6s ease;
+    filter:grayscale(65%) brightness(0.8);
+  }
+  .gallery-item:hover img{
+    transform:scale(1.15) rotate(1deg);
+    filter:grayscale(0%) brightness(1);
+  }
+  .gallery-overlay{
+    position:absolute;inset:0;
+    background:linear-gradient(0deg,rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.1) 55%, transparent 100%);
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    padding:20px;
+    opacity:0;
+    transform:translateY(10px);
+    transition:all .5s ease;
+  }
+  .gallery-item:hover .gallery-overlay{opacity:1;transform:translateY(0);}
+  .gallery-overlay h4{
+    font-family:'Playfair Display',serif;
+    font-size:1.05rem;
+    color:#fff;
+  }
+  .gallery-overlay span{
+    font-size:0.68rem;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--gold-light);
+  }
+  .gallery-absen{
+    position:absolute;
+    top:14px;left:14px;
+    width:34px;height:34px;
+    border-radius:50%;
+    border:1px solid var(--gold);
+    background:rgba(0,0,0,0.55);
+    color:var(--gold-light);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Playfair Display',serif;
+    font-size:0.78rem;
+    z-index:2;
+  }
+  .gallery-item::after{
+    content:'';
+    position:absolute;
+    top:14px;right:14px;
+    width:30px;height:30px;
+    border:1px solid var(--gold);
+    border-radius:50%;
+    opacity:0;
+    transform:scale(0.5);
+    transition:all .4s ease;
+    background:rgba(0,0,0,0.4);
+    background-image: linear-gradient(45deg, transparent 45%, var(--gold) 45%, var(--gold) 55%, transparent 55%), linear-gradient(-45deg, transparent 45%, var(--gold) 45%, var(--gold) 55%, transparent 55%);
+  }
+  .gallery-item:hover::after{opacity:1;transform:scale(1);}
+
+  /* ===================== VISI MISI / MOTTO ===================== */
+  .motto{
+    text-align:center;
+    background:var(--bg-1);
+    position:relative;
+  }
+  .motto-quote{
+    font-family:'Playfair Display',serif;
+    font-style:italic;
+    font-size:clamp(1.5rem,3.4vw,2.4rem);
+    max-width:820px;
+    margin:0 auto;
+    color:var(--text-main);
+    line-height:1.5;
+  }
+  .motto-quote .gold-text{font-style:normal;}
+  .motto-author{
+    margin-top:26px;
+    font-size:0.8rem;
+    letter-spacing:0.25em;
+    text-transform:uppercase;
+    color:var(--gold);
+  }
+
+  .vm-grid{
+    margin-top:70px;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:30px;
+    text-align:left;
+  }
+  .vm-card{
+    background:rgba(255,255,255,0.02);
+    border:1px solid var(--border-soft);
+    padding:36px;
+    border-radius:8px;
+    transition:transform .4s ease,border-color .4s ease;
+  }
+  .vm-card:hover{transform:translateY(-6px);border-color:var(--gold-dim);}
+  .vm-card h3{
+    color:var(--gold);
+    font-size:1.3rem;
+    margin-bottom:14px;
+  }
+  .vm-card p, .vm-card li{
+    color:var(--text-muted);
+    font-weight:300;
+    font-size:0.92rem;
+  }
+  .vm-card ul{margin-top:10px;}
+  .vm-card li{
+    padding-left:18px;
+    position:relative;
+    margin-bottom:10px;
+  }
+  .vm-card li::before{
+    content:'—';
+    position:absolute;left:0;
+    color:var(--gold);
+  }
+
+  /* ===================== FOOTER ===================== */
+  footer{
+    background:var(--bg-0);
+    border-top:1px solid var(--border-soft);
+    padding:70px 0 30px;
+  }
+  .footer-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr;
+    gap:50px;
+    margin-bottom:50px;
+  }
+  .footer-brand h3{
+    font-size:1.6rem;
+    margin-bottom:14px;
+  }
+  .footer-brand p{
+    color:var(--text-muted);
+    font-weight:300;
+    font-size:0.9rem;
+    max-width:320px;
+  }
+  .footer-col h4{
+    font-size:0.85rem;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:20px;
+  }
+  .footer-col a, .footer-col li{
+    display:block;
+    color:var(--text-muted);
+    font-size:0.9rem;
+    margin-bottom:12px;
+    transition:color .3s ease, transform .3s ease;
+  }
+  .footer-col a:hover{color:var(--gold-light);transform:translateX(4px);}
+
+  .socials{
+    display:flex;
+    gap:14px;
+    margin-top:10px;
+  }
+  .socials a{
+    width:40px;height:40px;
+    border:1px solid var(--border-soft);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:0.9rem;
+    transition:all .35s ease;
+  }
+  .socials a:hover{
+    border-color:var(--gold);
+    color:var(--gold);
+    transform:translateY(-4px);
+  }
+  .footer-bottom{
+    text-align:center;
+    padding-top:26px;
+    border-top:1px solid var(--border-soft);
+    color:var(--text-muted);
+    font-size:0.8rem;
+    letter-spacing:0.05em;
+  }
+  .footer-bottom span{color:var(--gold);}
+
+  /* ===================== BACK TO TOP ===================== */
+  #backToTop{
+    position:fixed;
+    bottom:30px;right:30px;
+    width:50px;height:50px;
+    border-radius:50%;
+    background:var(--bg-2);
+    border:1px solid var(--gold-dim);
+    color:var(--gold);
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;
+    font-size:1.1rem;
+    z-index:500;
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(20px);
+    transition:all .4s ease;
+  }
+  #backToTop.show{opacity:1;visibility:visible;transform:translateY(0);}
+  #backToTop:hover{background:var(--gold);color:#000;transform:translateY(-5px);}
+
+  /* ===================== LIGHTBOX ===================== */
+  .lightbox{
+    position:fixed;inset:0;
+    background:rgba(0,0,0,0.92);
+    z-index:2000;
+    display:flex;align-items:center;justify-content:center;
+    opacity:0;visibility:hidden;
+    transition:all .4s ease;
+    padding:20px;
+  }
+  .lightbox.active{opacity:1;visibility:visible;}
+  .lightbox-content{
+    max-width:500px;
+    width:100%;
+    text-align:center;
+    transform:scale(0.85);
+    transition:transform .4s ease;
+  }
+  .lightbox.active .lightbox-content{transform:scale(1);}
+  .lightbox-content img{
+    width:100%;
+    border-radius:8px;
+    border:1px solid var(--gold-dim);
+  }
+  .lightbox-content h4{
+    font-family:'Playfair Display',serif;
+    margin-top:20px;
+    font-size:1.4rem;
+    color:var(--gold-light);
+  }
+  .lightbox-content span{
+    color:var(--text-muted);
+    font-size:0.85rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+  }
+  .lightbox-close{
+    position:absolute;
+    top:26px;right:34px;
+    font-size:2rem;
+    color:var(--gold);
+    cursor:pointer;
+    font-weight:200;
+    transition:transform .3s ease;
+  }
+  .lightbox-close:hover{transform:rotate(90deg);}
+
+  /* ===================== RESPONSIVE ===================== */
+  @media (max-width:1024px){
+    .about-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .gallery-item{width:200px;}
+  }
+
+  @media (max-width:768px){
+    .nav-links{display:none;}
+    .burger{display:flex;}
+    .stats-row{grid-template-columns:1fr;}
+    .vm-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr;gap:36px;}
+    section{padding:90px 0;}
+    .gallery-item{width:170px;}
+    .gallery-nav{width:44px;height:44px;font-size:1rem;}
+    .gallery-nav.prev{left:-4px;}
+    .gallery-nav.next{right:-4px;}
+    .gallery-carousel-wrap{padding:0 4px;}
+  }
+
+  @media (max-width:480px){
+    .hero-cta{flex-direction:column;align-items:center;}
+    .gallery-item{width:150px;}
+    .gallery-track{gap:14px;}
+    .gallery-nav{display:none;}
+    .gallery-hint{font-size:0.65rem;letter-spacing:0.1em;}
+  }
+</style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="preloader-ring"></div>
+  <div class="preloader-text">XI . 9 — IPS</div>
+</div>
+
+<div class="noise-overlay"></div>
+
+<!-- HEADER -->
+<header id="mainHeader">
+  <div class="container">
+    <nav>
+      <a href="#home" class="logo"><span class="logo-badge">9</span>XI<span>.9</span> IPS</a>
+      <div class="nav-links">
+        <a href="#home">Beranda</a>
+        <a href="#tentang">Tentang</a>
+        <a href="#organisasi">Organisasi</a>
+        <a href="#galeri">Galeri</a>
+        <a href="#motto">Visi & Misi</a>
+      </div>
+      <div class="burger" id="burger">
+        <span></span><span></span><span></span>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<div class="overlay-bg" id="overlayBg"></div>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home">Beranda</a>
+  <a href="#tentang">Tentang</a>
+  <a href="#organisasi">Organisasi</a>
+  <a href="#galeri">Galeri</a>
+  <a href="#motto">Visi & Misi</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid-lines"></div>
+  <div class="hero-particles" id="particles"></div>
+  <div class="hero-content">
+    <div class="hero-badge"><span class="dot"></span> Tahun Ajaran 2026 / 2027</div>
+    <div class="hero-tagline">SMA · Jurusan Ilmu Pengetahuan Sosial</div>
+    <h1 class="hero-title" id="heroTitle"></h1>
+    <p class="hero-sub">Kebersamaan, semangat, dan solidaritas yang terangkai dalam satu keluarga besar — di sinilah cerita kami dimulai.</p>
+    <div class="hero-divider"></div>
+    <div class="hero-cta">
+      <a href="#tentang" class="btn btn-primary">Jelajahi Kelas</a>
+      <a href="#galeri" class="btn btn-outline">Lihat Galeri</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="mouse"></div>
+  </div>
+</section>
+
+<!-- TENTANG / PROFIL -->
+<section class="about" id="tentang">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Profil Kelas</div>
+      <h2 class="section-title">Tentang <span class="gold-text">XI.9 IPS</span></h2>
+      <p class="section-desc">Silakan edit teks placeholder di bawah ini sesuai profil kelas Anda.</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-frame reveal reveal-left">
+        <img src="https://picsum.photos/seed/xi9class/600/700" alt="Foto Kelas XI.9">
+      </div>
+      <div class="about-text reveal reveal-right">
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Kelas XI.9 Jurusan IPS merupakan kelas yang dikenal dengan kekompakan, kreativitas, dan semangat kekeluargaan yang tinggi. Teks ini adalah placeholder — silakan ganti dengan deskripsi asli kelas Anda.</p>
+        <p>Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Setiap anggota kelas memiliki peran penting dalam menciptakan suasana belajar yang positif, kolaboratif, dan penuh inspirasi sepanjang tahun ajaran.</p>
+        <div class="quote">"Bersama kita tumbuh, bersama kita berjaya." — Motto Kelas XI.9</div>
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="stat-num" data-count="36">0</div>
+            <div class="stat-label">Siswa</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" data-count="12">0</div>
+            <div class="stat-label">Prestasi</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" data-count="1">0</div>
+            <div class="stat-label">Wali Kelas</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORGANISASI -->
+<section class="org" id="organisasi">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Struktur</div>
+      <h2 class="section-title">Struktur <span class="gold-text">Organisasi</span></h2>
+      <p class="section-desc">Ganti nama, jabatan, foto, dan deskripsi berikut sesuai data kelas Anda.</p>
+    </div>
+
+    <div class="org-wali reveal reveal-scale">
+      <div class="org-photo">
+        <img src="https://i.pravatar.cc/300?img=68" alt="Wali Kelas">
+      </div>
+      <div class="org-name">Nama Wali Kelas</div>
+      <div class="org-role">Wali Kelas XI.9</div>
+    </div>
+
+    <div class="org-grid">
+      <div class="org-card reveal">
+        <div class="avatar"><img src="https://i.pravatar.cc/200?img=12" alt="Ketua Kelas"></div>
+        <span class="role-tag">Ketua Kelas</span>
+        <h4>Nama Siswa 01</h4>
+        <p>Deskripsi singkat placeholder mengenai tanggung jawab ketua kelas.</p>
+      </div>
+      <div class="org-card reveal">
+        <div class="avatar"><img src="https://i.pravatar.cc/200?img=25" alt="Wakil Ketua"></div>
+        <span class="role-tag">Wakil Ketua</span>
+        <h4>Nama Siswa 02</h4>
+        <p>Deskripsi singkat placeholder mengenai tanggung jawab wakil ketua.</p>
+      </div>
+      <div class="org-card reveal">
+        <div class="avatar"><img src="https://i.pravatar.cc/200?img=32" alt="Sekretaris 1"></div>
+        <span class="role-tag">Sekretaris 1</span>
+        <h4>Nama Siswa 03</h4>
+        <p>Deskripsi singkat placeholder mengenai tanggung jawab sekretaris pertama.</p>
+      </div>
+      <div class="org-card reveal">
+        <div class="avatar"><img src="https://i.pravatar.cc/200?img=33" alt="Sekretaris 2"></div>
+        <span class="role-tag">Sekretaris 2</span>
+        <h4>Nama Siswa 04</h4>
+        <p>Deskripsi singkat placeholder mengenai tanggung jawab sekretaris kedua.</p>
+      </div>
+      <div class="org-card reveal">
+        <div class="avatar"><img src="https://i.pravatar.cc/200?img=45" alt="Bendahara 1"></div>
+        <span class="role-tag">Bendahara 1</span>
+        <h4>Nama Siswa 05</h4>
+        <p>Deskripsi singkat placeholder mengenai tanggung jawab bendahara pertama.</p>
+      </div>
+      <div class="org-card reveal">
+        <div class="avatar"><img src="https://i.pravatar.cc/200?img=46" alt="Bendahara 2"></div>
+        <span class="role-tag">Bendahara 2</span>
+        <h4>Nama Siswa 06</h4>
+        <p>Deskripsi singkat placeholder mengenai tanggung jawab bendahara kedua.</p>
+      </div>
+      <div class="org-card reveal">
+        <div class="avatar"><img src="https://i.pravatar.cc/200?img=51" alt="Seksi Keamanan"></div>
+        <span class="role-tag">Seksi Keamanan</span>
+        <h4>Nama Siswa 07</h4>
+        <p>Deskripsi singkat placeholder mengenai tanggung jawab seksi keamanan.</p>
+      </div>
+      <div class="org-card reveal">
+        <div class="avatar"><img src="https://i.pravatar.cc/200?img=47" alt="Seksi Kesehatan"></div>
+        <span class="role-tag">Seksi Kesehatan</span>
+        <h4>Nama Siswa 08</h4>
+        <p>Deskripsi singkat placeholder mengenai tanggung jawab seksi kesehatan (UKS).</p>
+      </div>
+      <div class="org-card reveal">
+        <div class="avatar"><img src="https://i.pravatar.cc/200?img=15" alt="Seksi Kebersihan"></div>
+        <span class="role-tag">Seksi Kebersihan</span>
+        <h4>Nama Siswa 09</h4>
+        <p>Deskripsi singkat placeholder mengenai tanggung jawab seksi kebersihan.</p>
+      </div>
+      <div class="org-card reveal">
+        <div class="avatar"><img src="https://i.pravatar.cc/200?img=22" alt="Seksi Humas"></div>
+        <span class="role-tag">Seksi Humas</span>
+        <h4>Nama Siswa 10</h4>
+        <p>Deskripsi singkat placeholder mengenai tanggung jawab seksi humas.</p>
+      </div>
+      <div class="org-card reveal">
+        <div class="avatar"><img src="https://i.pravatar.cc/200?img=36" alt="Seksi Dokumentasi"></div>
+        <span class="role-tag">Seksi Dokumentasi</span>
+        <h4>Nama Siswa 11</h4>
+        <p>Deskripsi singkat placeholder mengenai tanggung jawab seksi dokumentasi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERI -->
+<section class="gallery" id="galeri">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Momen Kami</div>
+      <h2 class="section-title">Galeri <span class="gold-text">36 Siswa</span></h2>
+      <p class="section-desc">Geser ke kanan atau ke kiri untuk melihat seluruh anggota kelas, atau klik foto untuk melihat lebih detail.</p>
+    </div>
+
+    <div class="gallery-hint reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 6l6 6-6 6"/></svg>
+      Geser Untuk Melihat Semua
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 6l6 6-6 6"/></svg>
+    </div>
+
+    <div class="gallery-carousel-wrap reveal">
+      <div class="gallery-nav prev" id="galPrev" aria-label="Sebelumnya">&#8592;</div>
+      <div class="gallery-nav next" id="galNext" aria-label="Berikutnya">&#8594;</div>
+      <div class="gallery-track" id="galleryGrid"></div>
+    </div>
+
+    <div class="gallery-progress"><div class="gallery-progress-bar" id="galProgress"></div></div>
+    <div class="gallery-counter">Siswa <span id="galCounterCurrent">01</span> / <span id="galCounterTotal">36</span></div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-close" id="lightboxClose">&times;</div>
+  <div class="lightbox-content">
+    <img id="lightboxImg" src="" alt="">
+    <h4 id="lightboxName"></h4>
+    <span id="lightboxRole"></span>
+  </div>
+</div>
+
+<!-- VISI MISI / MOTTO -->
+<section class="motto" id="motto">
+  <div class="container">
+    <div class="reveal">
+      <div class="divider-orn"><span></span><div class="line"></div><span></span></div>
+      <p class="motto-quote">"Kami bukan sekadar satu kelas, kami adalah <span class="gold-text">satu keluarga</span> yang tumbuh bersama menuju kesuksesan."</p>
+      <p class="motto-author">— Keluarga Besar XI.9 IPS</p>
+    </div>
+
+    <div class="vm-grid">
+      <div class="vm-card reveal reveal-left">
+        <h3>Visi</h3>
+        <p>Lorem ipsum dolor sit amet consectetur adipiscing elit. Tuliskan visi kelas XI.9 di sini — misalnya menjadi kelas yang unggul dalam akademik, solid dalam kebersamaan, dan berprestasi di bidang non-akademik.</p>
+      </div>
+      <div class="vm-card reveal reveal-right">
+        <h3>Misi</h3>
+        <ul>
+          <li>Placeholder misi pertama kelas XI.9 IPS.</li>
+          <li>Placeholder misi kedua mengenai kekompakan kelas.</li>
+          <li>Placeholder misi ketiga mengenai prestasi akademik.</li>
+          <li>Placeholder misi keempat mengenai kegiatan sosial.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand reveal">
+        <h3 class="gold-text">XI.9 IPS</h3>
+        <p>Website resmi kelas XI.9 Jurusan IPS. Tempat kami berbagi cerita, momen, dan kebanggaan sebagai satu keluarga besar.</p>
+        <div class="socials">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="WhatsApp">WA</a>
+          <a href="#" aria-label="TikTok">TT</a>
+        </div>
+      </div>
+      <div class="footer-col reveal">
+        <h4>Navigasi</h4>
+        <a href="#home">Beranda</a>
+        <a href="#tentang">Tentang</a>
+        <a href="#organisasi">Organisasi</a>
+        <a href="#galeri">Galeri</a>
+      </div>
+      <div class="footer-col reveal">
+        <h4>Kontak</h4>
+        <li>Sekolah Anda, Kota Anda</li>
+        <li>email@sekolah.sch.id</li>
+        <li>+62 812-3456-7890</li>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; <span id="year"></span> <span>XI.9 IPS</span> · Tahun Ajaran <span>2026/2027</span>. Dibuat dengan kebanggaan & kebersamaan.
+    </div>
+  </div>
+</footer>
+
+<div id="backToTop">&#8593;</div>
+
+<script>
+/* ============ PRELOADER ============ */
+window.addEventListener('load', () => {
+  const pre = document.getElementById('preloader');
+  setTimeout(()=> pre.classList.add('hide'), 600);
+});
+
+/* ============ HERO TITLE ANIMATION ============ */
+const heroTitleEl = document.getElementById('heroTitle');
+const titleText = "XI.9 IPS";
+[...titleText].forEach((ch,i)=>{
+  const span = document.createElement('span');
+  span.className = 'char gold-text';
+  span.textContent = ch === ' ' ? '\u00A0' : ch;
+  span.style.animationDelay = (0.3 + i*0.08) + 's';
+  heroTitleEl.appendChild(span);
+});
+
+/* ============ HERO PARTICLES ============ */
+const particlesContainer = document.getElementById('particles');
+const particleCount = 40;
+for(let i=0;i<particleCount;i++){
+  const p = document.createElement('div');
+  p.className = 'particle';
+  const size = Math.random()*3 + 1;
+  p.style.width = size+'px';
+  p.style.height = size+'px';
+  p.style.left = Math.random()*100 + '%';
+  p.style.bottom = -Math.random()*20 + 'px';
+  p.style.animationDuration = (8 + Math.random()*12) + 's';
+  p.style.animationDelay = (Math.random()*10) + 's';
+  particlesContainer.appendChild(p);
+}
+
+/* ============ HEADER SCROLL ============ */
+const header = document.getElementById('mainHeader');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 60);
+  document.getElementById('backToTop').classList.toggle('show', window.scrollY > 500);
+});
+
+/* ============ MOBILE MENU ============ */
+const burger = document.getElementById('burger');
+const mobileMenu = document.getElementById('mobileMenu');
+const overlayBg = document.getElementById('overlayBg');
+
+function toggleMenu(){
+  burger.classList.toggle('active');
+  mobileMenu.classList.toggle('active');
+  overlayBg.classList.toggle('active');
+}
+burger.addEventListener('click', toggleMenu);
+overlayBg.addEventListener('click', toggleMenu);
+document.querySelectorAll('.mobile-menu a').forEach(a=>{
+  a.addEventListener('click', toggleMenu);
+});
+
+/* ============ BACK TO TOP ============ */
+document.getElementById('backToTop').addEventListener('click', ()=>{
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+/* ============ SCROLL REVEAL ============ */
+const revealEls = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('active');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+},{threshold:0.15});
+revealEls.forEach(el=> revealObserver.observe(el));
+
+/* ============ COUNTER ANIMATION ============ */
+const counters = document.querySelectorAll('.stat-num');
+const counterObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      const el = entry.target;
+      const target = +el.getAttribute('data-count');
+      let count = 0;
+      const duration = 1400;
+      const stepTime = Math.max(Math.floor(duration/target),20);
+      const timer = setInterval(()=>{
+        count++;
+        el.textContent = count;
+        if(count >= target){
+          clearInterval(timer);
+          el.textContent = target;
+        }
+      }, stepTime);
+      counterObserver.unobserve(el);
+    }
+  });
+},{threshold:0.5});
+counters.forEach(c=> counterObserver.observe(c));
+
+/* ============ GALLERY GENERATION (36 SISWA) ============ */
+/* Edit array "students" di bawah ini untuk mengganti foto, nama, dan keterangan pada galeri.
+   Setiap objek: { name: "Nama Siswa", role: "Keterangan singkat", img: "URL Foto" } */
+const students = Array.from({length: 36}, (_, i) => {
+  const no = i + 1;
+  const absen = String(no).padStart(2,'0');
+  return {
+    name: `Nama Siswa ${absen}`,
+    role: `Absen ${absen} · Anggota Kelas`,
+    absen: absen,
+    img: `https://i.pravatar.cc/500?img=${(i % 70) + 1}`
+  };
+});
+
+const galleryGrid = document.getElementById('galleryGrid');
+students.forEach((s)=>{
+  const item = document.createElement('div');
+  item.className = 'gallery-item reveal reveal-scale';
+  item.innerHTML = `
+    <span class="gallery-absen">${s.absen}</span>
+    <img src="${s.img}" alt="${s.name}" loading="lazy" draggable="false">
+    <div class="gallery-overlay">
+      <h4>${s.name}</h4>
+      <span>${s.role}</span>
+    </div>
+  `;
+  item.addEventListener('click', ()=>{ if(!wasDragging) openLightbox(s); });
+  galleryGrid.appendChild(item);
+  revealObserver.observe(item);
+});
+
+document.getElementById('galCounterTotal').textContent = String(students.length).padStart(2,'0');
+
+/* ============ LIGHTBOX ============ */
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+const lightboxName = document.getElementById('lightboxName');
+const lightboxRole = document.getElementById('lightboxRole');
+const lightboxClose = document.getElementById('lightboxClose');
+
+function openLightbox(s){
+  lightboxImg.src = s.img;
+  lightboxName.textContent = s.name;
+  lightboxRole.textContent = s.role;
+  lightbox.classList.add('active');
+}
+lightboxClose.addEventListener('click', ()=> lightbox.classList.remove('active'));
+lightbox.addEventListener('click', (e)=>{
+  if(e.target === lightbox) lightbox.classList.remove('active');
+});
+document.addEventListener('keydown', (e)=>{
+  if(e.key === 'Escape') lightbox.classList.remove('active');
+});
+
+/* ============ GALLERY CAROUSEL: DRAG, SWIPE & NAV ============ */
+const galPrev = document.getElementById('galPrev');
+const galNext = document.getElementById('galNext');
+const galProgress = document.getElementById('galProgress');
+const galCounterCurrent = document.getElementById('galCounterCurrent');
+
+let isDown = false;
+let wasDragging = false;
+let startX, scrollLeftStart;
+
+galleryGrid.addEventListener('mousedown', (e)=>{
+  isDown = true;
+  wasDragging = false;
+  galleryGrid.classList.add('dragging');
+  startX = e.pageX - galleryGrid.offsetLeft;
+  scrollLeftStart = galleryGrid.scrollLeft;
+});
+window.addEventListener('mouseup', ()=>{
+  isDown = false;
+  galleryGrid.classList.remove('dragging');
+  setTimeout(()=>{ wasDragging = false; }, 50);
+});
+galleryGrid.addEventListener('mouseleave', ()=>{
+  isDown = false;
+  galleryGrid.classList.remove('dragging');
+});
+galleryGrid.addEventListener('mousemove', (e)=>{
+  if(!isDown) return;
+  e.preventDefault();
+  const x = e.pageX - galleryGrid.offsetLeft;
+  const walk = (x - startX) * 1.4;
+  if(Math.abs(walk) > 5) wasDragging = true;
+  galleryGrid.scrollLeft = scrollLeftStart - walk;
+});
+
+/* touch swipe works natively via overflow-x:auto, tapi kita tambah deteksi drag agar klik tidak trigger saat swipe */
+let touchStartX = 0;
+galleryGrid.addEventListener('touchstart', (e)=>{
+  touchStartX = e.touches[0].clientX;
+  wasDragging = false;
+}, {passive:true});
+galleryGrid.addEventListener('touchmove', (e)=>{
+  if(Math.abs(e.touches[0].clientX - touchStartX) > 8) wasDragging = true;
+}, {passive:true});
+
+function scrollByCard(direction){
+  const card = galleryGrid.querySelector('.gallery-item');
+  const gap = 22;
+  const cardWidth = card ? card.offsetWidth + gap : 240;
+  galleryGrid.scrollBy({ left: direction * cardWidth * 2, behavior: 'smooth' });
+}
+galPrev.addEventListener('click', ()=> scrollByCard(-1));
+galNext.addEventListener('click', ()=> scrollByCard(1));
+
+function updateGalleryProgress(){
+  const maxScroll = galleryGrid.scrollWidth - galleryGrid.clientWidth;
+  const progress = maxScroll > 0 ? (galleryGrid.scrollLeft / maxScroll) * 100 : 0;
+  galProgress.style.width = Math.min(progress, 100) + '%';
+
+  const card = galleryGrid.querySelector('.gallery-item');
+  if(card){
+    const cardWidth = card.offsetWidth + 22;
+    const index = Math.min(Math.round(galleryGrid.scrollLeft / cardWidth) + 1, students.length);
+    galCounterCurrent.textContent = String(index).padStart(2,'0');
+  }
+}
+galleryGrid.addEventListener('scroll', updateGalleryProgress);
+window.addEventListener('resize', updateGalleryProgress);
+setTimeout(updateGalleryProgress, 300);
+
+/* ============ SMOOTH ANCHOR OFFSET (for fixed header) ============ */
+document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
+  anchor.addEventListener('click', function(e){
+    const targetId = this.getAttribute('href');
+    if(targetId.length > 1){
+      const target = document.querySelector(targetId);
+      if(target){
+        e.preventDefault();
+        const offset = 80;
+        const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo({top, behavior:'smooth'});
+      }
+    }
+  });
+});
+
+/* ============ FOOTER YEAR ============ */
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* ============ TILT EFFECT ON ORG CARDS ============ */
+document.querySelectorAll('.org-card').forEach(card=>{
+  card.addEventListener('mousemove', (e)=>{
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const centerX = rect.width/2;
+    const centerY = rect.height/2;
+    const rotateX = ((y - centerY)/centerY) * -6;
+    const rotateY = ((x - centerX)/centerX) * 6;
+    card.style.transform = `perspective(600px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
+  });
+  card.addEventListener('mouseleave', ()=>{
+    card.style.transform = '';
+  });
+});
+</script>
+</body>
+</html>
